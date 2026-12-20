@@ -1,0 +1,12 @@
+ledgerflow:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('LEDGERFLOW_DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('LEDGERFLOW_DBT_PORT', '5435') | as_number }}"
+      user: ledgerflow
+      password: ledgerflow
+      dbname: ledgerflow
+      schema: public
+      threads: 4
